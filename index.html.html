@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BE FIT MDM">
+<meta name="theme-color" content="#1a6fa8">
+<title>BE FIT MDM – Pablo Gamberini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d3a5c;
+    --blue: #1a6fa8;
+    --teal: #2ab4c0;
+    --sky: #5dcfdc;
+    --ice: #e8f7fa;
+    --ice2: #d0eef5;
+    --white: #ffffff;
+    --gray: #6b7a8d;
+    --gray-light: #f4f7f9;
+    --text: #1a2a3a;
+    --text-muted: #6b7a8d;
+    --card-shadow: 0 2px 12px rgba(26,111,168,0.10);
+    --card-shadow-hover: 0 4px 20px rgba(26,111,168,0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--gray-light);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 32px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--teal) 100%);
+    padding: 20px 20px 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .header-logo img {
+    height: 52px;
+    background: white;
+    border-radius: 10px;
+    padding: 6px 10px;
+    object-fit: contain;
+  }
+  .header-info { position: relative; z-index: 1; text-align: center; }
+  .alumno-meta { justify-content: center; }
+  .alumno-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+  .alumno-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .meta-chip {
+    font-size: 12px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    color: rgba(255,255,255,0.92);
+  }
+
+  /* MES SELECTOR */
+  .mes-selector {
+    display: flex;
+    gap: 8px;
+    padding: 16px 16px 0;
+  }
+  .mes-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border: 2px solid var(--ice2);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--blue);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .mes-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    box-shadow: 0 3px 12px rgba(26,111,168,0.3);
+  }
+  .mes-btn .mes-sub { font-size: 10px; opacity: 0.7; display: block; font-family: 'Nunito', sans-serif; font-weight: 600; }
+
+  /* MES INFO */
+  .mes-info {
+    margin: 12px 16px 0;
+    background: var(--ice);
+    border: 1px solid var(--ice2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  /* DIAS TABS */
+  .dias-tabs {
+    display: flex;
+    gap: 0;
+    margin: 16px 16px 0;
+    background: var(--ice);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dias-tabs::-webkit-scrollbar { display: none; }
+  .dia-tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 9px 8px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .dia-tab.active {
+    background: white;
+    color: var(--blue);
+    box-shadow: 0 2px 8px rgba(26,111,168,0.15);
+  }
+
+  /* PROGRESO */
+  .progreso-bar-wrap {
+    margin: 14px 16px 0;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--card-shadow);
+  }
+  .progreso-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .progreso-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: var(--ice2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progreso-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--sky));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .progreso-count {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  /* CONTENIDO DIA */
+  .dia-content { padding: 14px 16px 0; }
+
+  .fase-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 18px 0 8px 2px;
+  }
+  .fase-label:first-child { margin-top: 0; }
+
+  /* CARD AEROBICO */
+  .card-aerobico {
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border: 1.5px solid #f8bbd0;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-aerobico .aero-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .card-aerobico .aero-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #b71c4a;
+    margin-bottom: 4px;
+  }
+  .card-aerobico .aero-desc {
+    font-size: 13px;
+    color: #c2185b;
+    line-height: 1.5;
+  }
+
+  /* CARD EJERCICIO */
+  .card-ejercicio {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 0;
+    margin-bottom: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card-ejercicio.completado {
+    border-color: var(--teal);
+    background: #f0fafb;
+  }
+  .card-ejercicio-inner { padding: 14px 16px 12px; }
+
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ex-numero {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ice2);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ex-nombre {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .ex-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .chip {
+    background: var(--ice);
+    border: 1px solid var(--ice2);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .chip span { display: block; font-size: 9px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .ex-desc-btn {
+    font-size: 12px;
+    color: var(--teal);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .ex-desc-text {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.5;
+    background: var(--ice);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    display: none;
+    border-left: 3px solid var(--teal);
+  }
+  .ex-desc-text.visible { display: block; }
+
+  .ex-nota {
+    font-size: 11px;
+    color: var(--blue);
+    font-weight: 700;
+    background: var(--ice);
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin-bottom: 8px;
+  }
+
+  /* ACCIONES CARD */
+  .ex-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--ice);
+    background: var(--gray-light);
+  }
+  .btn-video {
+    flex: 0 0 auto;
+    background: var(--ice2);
+    border: 1.5px solid var(--sky);
+    border-radius: var(--radius-sm);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .btn-video:active { background: var(--ice); }
+  .input-peso {
+    flex: 1;
+    border: 1.5px solid var(--ice2);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-peso:focus { border-color: var(--teal); }
+  .input-peso::placeholder { color: #b0bec5; font-weight: 600; }
+  .btn-check {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--ice2);
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 18px;
+  }
+  .btn-check.done {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .btn-check.done::after { content: '✓'; color: white; font-weight: 900; font-size: 16px; }
+  .btn-check:not(.done)::after { content: '○'; color: var(--ice2); font-size: 20px; }
+
+  /* TIPS */
+  .tips-section {
+    margin: 20px 16px 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .tips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    cursor: pointer;
+    background: var(--ice);
+  }
+  .tips-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tips-body {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+    display: none;
+  }
+  .tips-body.open { display: block; }
+  .tips-body p { margin-bottom: 8px; }
+  .tips-body strong { color: var(--navy); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin: 28px 16px 0;
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 600;
+  }
+  .footer span { color: var(--teal); }
+
+  /* ANIMACIONES */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .dia-content { animation: fadeIn 0.25s ease; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">
+    <img id="logoImg" src="" alt="BE FIT MDM">
+  </div>
+  <div class="header-info">
+    <div class="alumno-name">Pablo Gamberini</div>
+    <div class="alumno-meta">
+      <span class="meta-chip">📅 Inicio: según mes</span>
+      <span class="meta-chip">🎯 Definición muscular</span>
+      <span class="meta-chip">💪 Full Body 3x</span>
+    </div>
+  </div>
+</div>
+
+<div class="mes-selector" id="mesSelectorWrap"></div>
+<div class="mes-info" id="mesInfo"></div>
+<div class="dias-tabs" id="diasTabs"></div>
+<div class="progreso-bar-wrap">
+  <div class="progreso-label">Progreso</div>
+  <div class="progreso-bar-bg"><div class="progreso-bar-fill" id="progresoFill" style="width:0%"></div></div>
+  <div class="progreso-count" id="progresoCount">0/0 hechos</div>
+</div>
+<div class="dia-content" id="diaContent"></div>
+
+<div class="tips-section">
+  <div class="tips-header" onclick="toggleTips()">
+    <div class="tips-title">📋 Cómo leer tu rutina</div>
+    <span id="tipsArrow" style="color:var(--teal);font-size:18px;">›</span>
+  </div>
+  <div class="tips-body" id="tipsBody">
+    <p><strong>Fase inicial:</strong> Calentamiento con poca carga. Preparás el músculo antes del trabajo real.</p>
+    <p><strong>Fase desarrollo:</strong> El trabajo principal de cada día. Respetá series, reps y carga indicada.</p>
+    <p><strong>Carga I / Carga F:</strong> La carga inicial es de referencia. Completá la carga final con el peso que usaste en la semana de carga.</p>
+    <p><strong>3ra semana:</strong> Cuando dice "aumentar la carga", subí el peso gradualmente respetando la técnica.</p>
+    <p><strong>Aeróbico:</strong> Realizalo al final de la sesión, a la intensidad y duración indicada.</p>
+    <p><strong>💾 Guardado automático:</strong> Tus pesos y checks se guardan automáticamente en tu celular.</p>
+    <p><strong>📲 Agregar al inicio:</strong> Podés guardar esta página en tu pantalla de inicio para abrirla como una app.</p>
+  </div>
+</div>
+
+<div class="footer">Hecho con tu plan de <span>Be Fit MDM</span> 💙</div>
+
+<script>
+const LOGO_B64 = '/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAHSA2IDASIAAhEBAxEB/8QAHQABAAIBBQEAAAAAAAAAAAAAAAcIBgEDBAUJAv/EAFkQAQABAwMBAwcGBwsHCAsBAAABAgMEBQYRBxIhMQgTQVFhcZEUIjJSgaEVM0JyscHRI1NVYoKSlKKys9MWJJOjwtLhFyY3Q2R1g/ElNDZERVRWY2V0hPD/xAAbAQEAAwEBAQEAAAAAAAAAAAAAAQIDBQQGB//EADcRAQABAgMEBwYFBAMAAAAAAAABAgMEETEFIUGREhQVMlFS0RNhcZKhsSJDU8HwBkKB4SOCov/aAAwDAQACEQMRAD8AuWAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEzxHMtO1T6wajayMnHx7fnL96i1RNUUxNdXETMzxEe+Z7m7ExMcxMTAjMAEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADSaoj0tKqo4mGKdQd56dtLTouXuL+XdiYsYtM/Oqn1z6qfb+lpatV3a4oojOZYYnE2sNam7dqypji7/AFrVdO0jAu5up5lnFx6I+dXcniPd7Z9keKFt29aM/UNbsbY2FpNzM1XLns2KKqY87MfvlVM/Nt249Ndcxx6ue5EW+96bq3tvLG23otP4T3Dm1zRj2KfxGFT6apjwjiPnTPMzx3zKyHRTphpvTrRaqYq+Xa3mcV6lqVf071f1afq249EfbPe613D2MBT+P8dzw4R6uFhsTitq1dOnO3Z/9VekfDe3tg7FzcG7b1zeOp1a7uGqO1266pnHxOfybNE90THhNfHanw7o7mfQDkXLlVyrpVS+gtWqLVPRojKABRoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE+EjSqY7M+4GO763NjbX2/e1LIiLtcR2LNn99uT4R7vWpx1g33nUXLmXeyJytazufMzFPMW6eZjmKY9Hopp9Mwkvrhu+nU9fybld+adM0mK6Lc0+uPp1/bMcR7qfXKLPJj2zV1L63TrurW/OafpMRnXbU/R5if3C19lXzp9fY9r6vD2qdm4X2lXfqjlH8/m58Hcrq27tGbf5Nufmq9Nf8fFYbyWuln+Q+2Y1/WLfnNy61RF3KuV/Oqx7U/OptRPr5+dVP5U+PPEJsbXaiOJqniI9M9zc7Uf8A+h8vcuVXKpqqfc26Iop6McGo+e3TzxE8y+uVFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACXQb91adC2dqmpUVdmuzj1ebmfRXMcUz8Zh38+Eou8prMnD6YXoiZjzuXZon3czP+y9GEoi5foonSZh4to3arWEuV06xEqodVcyY2xViWap7WTdiirv7+zE9qqPjEJ48hbQbWndM9U1aqmPlGo6lVTVV66LVFNMf1pr+Ku+5Z+Xxapn50UVzVx9nctN5I+Rbo6UXsKmImvDz70TTHjMVU01xP2zMx9j6XbudVvpRpufI/0nNNmItcZzn7OR1e6oXdEzrmg6DVRGbRTHynJmOYszMRPZpj0z39/qRDkbs17JyJv3td1Oq5M8zV8pqifsjnjhiWp6pezdTyszJu9u/fv3LtyqfGaqq5mZ93MtqnL/jOhgsLZw1qKYiM+MvnNq4zFY69NVVUxTwjSIjhu8fFM2wOrGp6XmWsbXsirP0+qYpqruTNV2zz+VFXHMxHpiY59Sw2Nft5Fi3fs1xXbuUxVRVHfExKi1OV7Yj2ytf0Fzr2f0w0m5dmqfN+ctUT/EpuVRTH2RER9jjbcwlqiIvW4yznKX0v9J7QxFddWGvTNURGcTOsb4jL67kgAPm33IAAAAAAAAAAAAAAByAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABPhKI/KvsVXej2Xk0RVPyTLx788eqa4o/20uMc6j7ejdGw9b29xxVnYVy1anu+bc7PzJ+yqIlth7ns7tNfhLDFWva2aqPGFAdO1C3VqFqm7XEU3JimZn0TM8QsJ5Oet07e3Tc0zKqi3hanTFETE91N2mfmc+/tTH2wqNm5ORYyLli/aqtXrddVFyiY4miqPGJ+39KV+mu6qNXwowMm52dQxo4j/wC9REd1UeuY9Pt4fZ0xbxVFVmvjG5+d42ziNm1UYyzGfRnfHu9J0nwZR1t2lmbN3llR5mr8F512q7gX4j5s01T2vN8+unmY48ZYNRlTM8RzM+qPH4LUbH3doW8dGjZ++LGNlV1x2KK8iPmZPEd3f6Lkevu9ne1yvJz6e38ubtu9rWNbmrnzFvKjsR7I5pmYj7XOnG14SfZYiJzjj4+90rezrO0aesYSY6M8J1ifBWfQMTUNc1XG0rSsavJzMmqKbVumPHv45n1RHpme6I8V4Ngbfo2vtHTdCt1+c+S2YpuXIjiK655mur7apmXD2H0/2vsqzVToWl27N65HF3JufPv3I9U1z38eyOI9jK3J2htCcVlTEfhh39lbJpwWddW+qQBzXaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9IAAAAAEtO1ANeWkzEeM8MI3p1X6fbRrqs61ubBt5cRP+bWapv3u7+JREzH28QjzO8p/ZfbmjTNG1vN4n6VVNuzTPtjmqZ+MN7WFvXe5TMvPdxVmz36ohPXaj1naifSgjB8o/RsiuIq2xqVuJnxi/bqZdofWTZup1RTdvZmBXPoybHNPxp5+LarZuLiM+hP3+zxxtrAdLozdiPju+6sHlm9OLm2N9zu7T8eadJ1yvtXZpp+bZyvGuJ/P+lHrmK49EIHw8m/iZVrKx7tdnItzE27lM8TTPjHHs8J9z013PpO2eo2zMzRsu5Y1HTM612JrtXIqm1V401xMeFcTxMe2PVMvPbq/wBPNc6cbsvaNq9ublmvm5h5lNPFvKt9r6Ueqr61PjE+ziXQwOImqIt1bqoUxNqmqOnTvpnkz7p1umdf0+rz8U2s/G47c0/lR+TXT6u/xXY2Jqv4Z2ppmpTPNy/Yibnd+VHdV/WiXmjsvWK9D3HjZ3P7n2uxep4nvoqmImePhP2PQTyecqL+wfNxPaixl3KKZ5/Jns1x/aeva1Xt8JFc96mfu4GxsN2ftWq3b3W7lMzEeExMev1SSA+XfbAEgDrNJ1/SNVzs/B0/PsX8rT7s2cuzTV861X6ph2YASAA4mp6lgaZZi/qObj4lqauzFd65FETPq5kHLGPZ+99oYFFNWVuXSrcVeH+c0zz8JdtpOpYGrYdOZpuZYzMer6NyzXFVM/bBlI5YAASxXcvUTZm29Rq07WtfxMTMppiqqzVMzVTE+HMR4EbxlQjy51r6a0eO5LM/m26p/U7fZ3UbZ27s6vB0HWLWVlUUzVNrs1U1TTHjMRMeCcpM2WBIgBpz3ut1XcOh6TEzqWr4OJx4xdv00z8OeQdmME1Dq/04wuYubpwrkx4xa5r/AEQ6TK8oHptZiexqOXemPqYtX6+ExTMozhKwhm35R+w7mZbsW8bV6qa64pm5GNExTz6eInlMdi7Tes0XaOZorpiqnmOO6e+CYmCJzfYOHTqen16pc0qjNx6s+3bi5XjxXHnKaZ8JmPHhCXMAAB1evbh0TQabVWs6rh4EXp7Nvz9yKe1PsB2g+LVym7bpuW6qa6KoiqmqmeYmJ9MT6WP7o3ztPbM9jW9dw8S7xzFqa+a5/kx3gyMR/p3WXpxnZMY9rcuPbrmeIm7TVREz75hnWJlY+Xj0ZGLft37Ncc03LdUVU1R7JhMxMGbeBpM8IGo4el6ngapjTk6bm4+XZiubc12a4qiKonvju9LmAATPAA6mdy6BGuxoX4YwfwnP/uvnY857uPX7HbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+a+e1RxHMc976AAAAAGJ9Tt/wC2enug1atuTP8AM0Vc04+Pb+deyK4j6Nuj8qfujxmYjvUr6t+URvXfNy9h6ZkVbf0SuZojHw7nF67Tz/1l2O+eY/Jp7MevlbjrL0f2v1Ms0XtVtXLGpWLc0Y+bYrmK6KfHszHhVHPf398eiVW97+Tpqm3b12u5lZdWJEzxkW7UXrcx7Z+lT7YmI97sbNsWrmkx0vCf28XG2njpw0Z1xMUeMRM88s8kIYE9q7M1czVVV2qq575mfXP7fFlGmUzxHM+j0shwumVuzPar1muumO/ux4j7+05n4Aw9Lo5pruXa/RVc8PsfS28Nco70ZPjsXtjC3pyt1Zz8J/dx8G5as0xXdu00U+uZdti7m0DGmKb+q2aOO78ru+2IYrrEzxPd3eiWGat9KePH2L1Yiq1pDz2dlWsZvrqmPgsDt3ctqjKpytB1m3GRHHFePf7Nc+yezxMx7OJSFl7q0LfO3p2p1J06czErmPNahj09i/jV+i5xT4Vfm+6Yq5Usiqaa4qpq7Mx38xHZmPthl22N/avpVVu1mVzqWJHETTdq4rpj2V8T8Jh57tyxit16nKfGHqt7Kx2zZ6eBu5x5Z0n9vt8XddXej+vbEp/CuNdp1va97icXV8SntW+xM90XOzz5ufR9WZ9PPctT5F2fVqHSfz9czVVTlzZqnx76KKKe/wBvdE/ajfpf1HpsY1V7Tq6NR0m/E05mnZEd0xMcTE0zz2auOY574q9PqWI6UYW0MHbtU7LxreJp+Rk15FzHoqni1dq47VPZmZ7HhHzY7vTDk7Tou2LM0z+KmdKvXwn6O7sjHWcfepmqOhdozzpn4ZbvGNGaDTmGr519WASCkugbwy9rdec3XIvV02b2r3bWbTz3XLVVyYq593j9i6WZm4mHhV5uXk2rGNbp7dV25XFNMR65mXn1vL527tb9uff/ALdSadh2N0db9RwsfXMi9i7S0WzatX7dqqYjKuU0xHEz6ap45mfRHva1U572dNXBJur9bdIqyL2LtLQ9W3Retc9q5h2ZizEx4/PmGWdLN6Yu/Np29dxsW5iVedrs3rFc8zbrpnvjn0x4OHvzV9F6adNs3NwcXHwrWNY81h2LVMU9u7McUR7e/vn3S4nk76Df0DpTpVrMpmnLzIqzb8THfFV2e1HP2cKTlktvzSErT5a+VXORtnA7UzR2b96aee7mOxET98rLKpeWdkec33o2Lz+K06auPzrk/wC6mjvFejHeiPR+51Dw8nVL+qRgYGPe8zMUW+1crq4ie70RHfCzXSfp3pnTvTczC03OzMuMu5Fy5VfqjumI47ojuhhHkbxH/Jlmz3c/hS5z/MoTYV1TnkUxuAJUWaSp15WuHjY3Vy5dsU8V5OBZu3vz/nU/ophcb0KaeVbe871kzbfP4nEx6PjR2v1r29VK9Hf9IuhOmbt23hbjztyzXi5Eczj4lviqiqJ4qoqqnwmPcsJsTYe19lY1drQNNosV3IiLt+ue3due+qf0If8AIs1K5XpO4dHrrmaLN+3kW6fRT2qZir4zTCxBXM55JpiMmxqOTRh4GRl199Ni1Vdq91MTP6lePJx6ra/uLf8AnaLuTUZybefbrvYcTTERarpnmaKePRNPPwTh1FvTj7A3BeieJp03I4n/AMOpR3pXqc6N1C25qXammLOdZiqf4tU9mr7pkojOJRVOUwvtqeHRqGm5ODduXLdGRaqtTXbq7NdMVRxzE+ie/wAVdtU8mbMyc+5dt7ym7bqqmYqybFVdzj2zz3rJk90cyrEzGi0xm88N1aXa0Xc+o6PZyvlVvCyaseL/AGeO32Z4mqIXA2x0V6c4mnYl6vQacy9NqiqbmRcqqmZmInnjnhTndF+q/r+r5NU8zXmX6+f5dT0I0Ge1oeBV68a3P9WGlczEQpRDh6VtXbWlxEadoOnY3HhNvHpifjw7kGTQlVDrvreZsvyjrO5cGqYuU4+PduURP4y3x2KqJ9kxErXqheWBER1WsT69Mtc/z616N8qVzuWx0XUsXWNJxNVwbkXMXLs03rVUemmqOYcxAfkfbunO2/mbQy7vN7TqvPYnanvmzVPfTH5tX9pPcqzGUrROcOLrGo4mk6Xk6nn3qbGLi2qrt25VPdTTEcyot1d3Pqu8N2XNf1O1dsY+Rb7Wn2a/CjG5mKeI9vEzM+mU/wDXrV8vd+8tJ6R6Hcmn5Vcov6tdo/ItR39mfdHzp/koL65V4+R1U1LTsC3TRiYE2tNxqKfCmi3RTRx8eWluMlK1pdhaZrd7oHpOmYOpVYWrXdIpixl1R2pt1VRzTPwmI9itG7ekHUPSsfU9Z1nFt3bGJRN7Iy6sqK+3HPjHPfM+xc/RMONP0bBwKfo42Nbsx7qaYj9TBfKVy/knRfXuJ4qvUW7NM++5T+rlWmqYlaY3Ke7G23lbu3VhbdwrtqzkZk1RRXciZpjs0zV38eyEj7f1jfnQndNvC1vHu39Gvz+6WYr7Vm7Tz9K1V4U1x6vi67yW7HnutGl1cfirF+v/AFcx+tb7c2g6TuXSbul61g2szEuxxNFcd8T64n0T7V66spyUpjdm12zrmmbj0XG1jSMqjJw8intUVU+MeumY9Ex6YdjXHapmn1xwrTg16h0D6mWtNv5F7K2ZrVXNNdc8+Znnjn86nmOfXCytqui5RTct1RXRXTFVNUTzExPhMMqoyaROapPk57uq2l1SzNsZd/s6ZqeVcx+Kp+bbv01TFFX28dn7YW5eem7a67O89YuWa5t10anfqoqie+mYu1cTC7nR/ddG8un+ma1NUTkzb81l0/VvUd1Xx8ftXrjirRPBl7C+se9KNlbQuZdimL2q5dUY2m2Ijmbl6ruju9MR4/8AmzKuqmmia6pimmI5mZnuiFc8PV56hdTta31e/wDZvZmNdnT4q+jcvxTMxX7+Y7X2UqUrShLZlvVM/qto9F+7dnVLusWpvXKp+f5zzkTXzP2Sv2pH5OWLVq3WrRbt7vqorvZdcz9aKKqv0yu5Hgvc1Vo0AGa4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABPhL4roiuOJpiYnx58Pg+wGHbj6cbV1uuq9e02nGyKv+uxZ83Vz6+I+bz7Zjlg+Z5Puj5GV5z8PahRZme+mLdvt8fn8ffwmkey3tDFW6ejTXOTmXdjYC7X7Sq1GfL7IrwOgXTXHpicrR7+o3OO+vJy7nM/ZTMQ38noL0lyaJpvbLwpjj8m9epn4xWkyuqmima66oppiOZmZ7oRtufqPduZdWnbVx6cq5TPFeVXHNEfmx6ffPd7JRTcxF6ZnpTzaV04XCUxHRiPCIjfPwYRufyUOnWoW7lWjZOr6HenmaZtZPn7ce+m5Ezx7qo96BupPk1dQdp27udplm3uTT7fMzXhUT5+iPXVaqiZn+Ryspxv/ACqZyLmt5dFUz2uLcdmn7uO77Hb7G3brdG4be3twzTfru0zNm/2eKomImeJ445jun/i9NF69RnNNcVZcHnm5bmqIuWppz3RO7X35TOTz40XVc/QdTjKwrldjItzNNyiuOPCeJpqj7u/vhZHoj1MnEvUapp3Pm57NvPwJnumPRNP6aavslM/W7oRtbqLi3M61Zp0jcFNH7nn49ERF2fRF2mPp+/6UevjumlWu6HuzpRvb5HrGFOPlURM8xzNjMszPfVRV4TTM/bE+PE9zq4PHW79M269J1j0cra2yK6pi/ZnK5TpP7T7npHoup4eq6bjajg3ou42REVW6o9U+ifVPPMceuHYK2eTv1Cxov42LcyZq0nUpibc1zx5i9M8d8ejtT3THo4ifWsjFdMzxEuJtDBzhL3R1id8T7nX2PtONoYfpTGVcbqo8Jj+ZvokJeF1Xnfu2r/nTrNXj/n1+f69S5Oz8rbHTHpBpFeo5tnEx4xKL9yfy792umKquzHjVMzP6FNNzTzubVp/7df8A7ypI2xOlW/OodOFlankZGHpFu1TTYycyqav3OI7ot0erj0+DeqImIzZUz4M30DUMjr31LtzndjD2voMxkU4E1c3L8zPze1Hp547/AFR3elZOiIppimmIimI4iIjiIVG3v0v3h0lyrW7dtarczMXGmJryLVHZrtR6e3R4TRPpTv0T6m6f1B0WYrijG1nFpiMvG57p/j0eumfuZ1R4L0z4pEU88rjI891dm3z+I0+zR8Zqq/2lw4Uo8py/5/rVrPHhRRYoj7LVPKbeqK9EveR5nYtjp7qlvIyrNrsalVVMXLkU8RNFPf3+5NeHrGlZuR8nw9Sw8i9xz5u1epqq49fESo90u6e7i3/l5ONoty1Yx8bszk3rtyaaKe1zxHEeM90rIdH+iOJsTcFG4MjWruoZ1Fiq1TRFvsW6Jq7pmO/me7u7/WVxGepTMpfgI8BmuehSDyj8n5T1o1+vnnsV2rX823TC78qE9YciMrqtui/E80zqV2I90Tx+ppb1Ur0TP5FOFPyfc2ozHETcsWKfbxFVU/phY9Sno/1Y1nYOm5ek6do1jUqMq956IntRXTVxxP0fGO6E3dO979Wd36tj3K9q4Gk6N24m/kZNNcVTR6YoiZ5mUV0znmUzGSQerP8A0Zbk/wC7r39mVBsWubd2xcieJoqpqj7JiV+eq0TV013HERz/AOjb39iVAqZ/c6Z9kLW9JRXq9HsK7F/CsX48Llumv4xy1y6uxi3qvVRVP3OJtmrt7b0uv62Han+pDd1m5FrSM27PdFGPcqn7KZZNHnXqdXbyMuv61y5PxmXoloHdoWnx/wBlt/2Yedlr93u0Rx+NriOPfP8AxejGl0eb03Ft/Vs0R8KYa3ODOji5ADJoKheWBE/8quPPr0u1/brW9VH8sans9UMGr62k25/1txe33lK9HG6Q2KNs29mb/wAaa6LV/WL2kanPPzezciOxM/H7oWq3lr+FtjbGfr2fVxYw7M3Jjnvrn8mmPbM8R9qvPR7RKt0+TTuXR7P/AK3Yz7uTiVemm7RTbro4+2nj7XFy906t101jbWzMSzfw9OsWqMnW6p/Krp7qp93oj21exNUZyRuhnfky6Dm5sat1L12iZ1LXr1U4/ajvos898x7JmOI9lMKx7hzfle+9Q1GqeYu6pcvc++7Mr73qMbRdu3KMS3TZx8HEmLVFMd1NNFHdHwh562Ob+oW/TN2/H281f8U0b5mUVPRqieaKZ9iG/LAyvM9KrePFXFWRqNmnj1xEVTP6Ex2+63T7oV78tXMinRNuafE99zKu3pj1xTRx+mpSjvLVaMF8kOx53qxcvccxZ0y9P2zVRH7VwPQqz5FuL292bgzZp7rWDbtxPtqrmZ/srTehNfeRRojryidr29z9LdTt024ry8Cic3Gn0xVREzVHumntQ4Xkwbmr3H0rw6Mi55zJ0yucO5M+M00xE0TP8mY+CQdzRbnbmqRd/F/I73b59XYnlAvkT13Pwdua1HPmIv2KqfVzNNcfoiER3U8Vfd5/N3hrfPo1LI5/0tSznQqxRtHqLrOzbU1xp2pafj6xp0Vzz3TTEVxH2z9ys3UCmad67jo9Wp5Uf62pZTfeXVtvQ+nPU6xaruUabjWcPUKaPpV4121ET8Ko+MtK9FKdWQ+UpvC5t7ZH4F02aqtY12r5JjUUT86KZ7q6o+PZj21Op3Dtq1098l7VdIp7MZVeD/nVcflXrs001fDniPc6bpHj53VLqjmdStas1U6Tplc2NIsV+EVR4T/JjvmfrT7GWeVbk+Y6N5tvnj5RlWLX9ftf7KmmUL670EeSrXFPWjTqfr4uREf6OZ/UufHgpf5K9E19adMqiO6jGyZn/RzH610I8C53kUaACi4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATMRHMiO+rG48u3Vb21pMVxl5dP7rciJjs0T3cRPt7+Z9Ee9patzcq6MMMRfpsW5rnf7vGeEOp31uXL3PqlW29BrqjDpq7OTfo/wCsn1RP1f0+5lmzdn4elYlE3LUVXPGefW2une1bOj4FFy5RE3qo5qmY75lmbS9diY6FHdj6++WOFw1VMzeu765+keEfze+ItW6aeIopiI9iKa5p1HrNHyemOxhUdmZjw54nn76vuSjqeTRiaffybk8UW6JqmfZEco06M41ebmajrd+Obl+9M8/bzP3z9ybP4aK6/dlz/wBKYv8A5L1q17+lP/X/AHklL8n7GG9Venmg9R9rXdE1/HmJj5+Ll25jz2Lc44iuiZ++PCY8WZk+Hc89NU0znGr3zETGUvPKdJ1zpH1EvbR3LT2cTIr7VnIojizd5nim/RM+ifo1R+TMRE8cd91uj+5Z3FtWzVkVdrOxJjHyOZ76uI+bXPvj7+XC669MtP6nbOuaZkRbxtSx4m7p2ZVHM2LvH0Z9PYq7oqiPf4xCDPJl3PqO3t6V7X3FRXiahiXvwZn2rnjPH4qufRM88R2o5iYq5jumHei7GPwk2579O+P3jk+YxFmdm4+nFUdyvKmr7Uz/AInKPgtuS0iumZ7p+5rLgPqHnVuLv1/VZ/7bf/vKl8umURHTnbccxMfgvH7/APw6VDtxU8bi1Sn1Zt/+8qWw8k/dVWudPatGyrnay9FueZjnxmzV30T9nfH2Na43QyonemDKsWcnGuY2Raou2btM0V0VxzFVM90xMepT/qLo+f0W6u4us6DNdGnXqvlGLTz3VW+Yi5Yq9cRz8JhcSfBAPlp04/8AkloFyrjz8ahXFHr7Hm57X3xSpRrkvVonDb+qYmt6HhavgV9vGzLNN63Psqjnj3+hSLr3em91i3NVM/Ry+x8KYhanydLGVY6M7eoyomKpsVV0RPjFE11TT93CpvWmZnq5uvn+E7n6l7esq16LA+Rnh0W+n+qZsRHayNSqomfX2KKeP7UpzQ55INvsdJKqvr6nfq+6iP1JjiWdWsr06ACEkvPHdt+crdus5Mzz5zUL9X+sqehObVNGJerjxpt1THwec1+5VdyLt2qJiqu5VVPvmZlra4s7mi2nklaPgUdMKdSuYOPVl5Gdenz1VuJr7NPERHPjxHEpq9CNPJkseY6LaHzHE3PPXJ+27X+rhJbOrVenR0XUK3F3YW4Lcx46Zkf3dTz3o5mzT7aYeh+847W0Nap9en34/wBXU8+dLsTlZ2Ji091V69Rbj3zVENLfFSvg9CdpxNO1tJpq+lGDZif5kON1AyPkmxdeyeePNadfq+Fup3OPbps2LdmiOKbdMUxHqiI4Yj1tv/J+km57nPHOnXKP50dn9bONV+Ci+iW/Oatp9r6+TZp+NdMPRiimKaIpjwiOIeeux7PyjemhY8x9PULEcfy4ehcL3NVLYAzaCpvll08dRtLq9elUx/ra1slT/LL/AOkPSf8AuuP72tejVSvRmfkXXu3tHXsfx83n0zx+dR/wSzs/ZO3dqZ+qZuiYMY93U73nr8888fxafVTzzPHrlCnkUX4jH3Pi+mbli791ULHor1lNOjH+o+RGJsDcGRPd2NNv/fbmFDtn2PlG59FxuOZu52PR7+blMLtdeb84/R7dF2meJ+QVUx9sxH61N+l9qLvUjbdv0Tqdj7q4n9S9Gkq16wv/AOhVfy0MyLm8NCwIn8RgV3Zj8+vj/YWolTHyqdQ+XdYs2zTPapw8azYj39ntT99Uq29Vq9Ei+RTjcaXubMmPpZFm3TPsimqZ/SsShHyOMXzXTXOyuOJv6pcj3xTRRH65TdyivvFOjAPKB3DTtzpRrOTFzsZGVa+R2I9M13Pm/dT2p+x0Pkn7fnRuldrOuUdm9q1+rJn19iPmUfdTz9rBOvWdldR+rekdNtGrmrHwrnOXXT3xTcmOa6p9lFHd75lY7ScHG0zTMXTcOjzePi2aLNqmPRTTHEfoJ3U5GsqC9SaOz1B3JR/+Uyf7ypcbp/punbp6IaJpmq2KcjCzNKt27lM/m+MT6JiY5iVPOpf/AEjbk/70yP7yVwvJ3vxf6M7amO/zeNNuf5NdUL192FaNWV7V0HTttaBiaJpNjzOHi2+xRHpn1zM+mZnvmUR+WVk+b6c6di8/jtUoq/m0V/tTgrz5a97s6NtnHifpZV6uY91FMfrUp7y9WjBfJDsed6sXLvH4jTb1fxqop/WuAqh5GduJ3/rF3j6OmcfG5T+xa9NzVFGgAosAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOtytGxMnUKMy7RFVyjwmfQ7IBpTEU0xERxENQBjfUu/NjZepTT41WKqfj3frdf0dsU2tnY1cRHNfaqmf5Uu237h1Z22M3Gpjma7UxHv47mPdEtRoyNt16fVVxfw7k01Uz4xTMzMT+mPsemN+HnLhP7OfXPRx1MzxpmI+OcSz8B5nQJ8JQF5TOx67F7H6oaJZmnO06iLWsU0U99/E7uLnd+VbmIq5+rzHohPrZv2ab9mu3etU3KLlM01UVxExMTHfTMeEx7G1i9VYuRXTwYYnD0Ym1VauRumMnUbL1ajXNsabqlExV8os01VTExMdqO6rv/OiXeywbpVot7atjUdqcVzhYOV5zTqqu/wDzW5ETRRM+maKoro9sU0z6Wcz4IvxTFyejpwRhZr9lTFzvRun3zG6Z/wA6vOzdk/8AOPWJj/52/wD3lSxW8NL1XpTuXB6kbYwflOi5mJas6xh2+6Insx8/2RPETz6J59bC+uvSPXcLf1y9tvS8nO0/Wbs3LXmqJqixdqn51NU+iOZ5ifUthp2FFvRcbAy6KL3Yx6LV2mqOaauKYie70wVVaNKY1RdieUR07vYMX7t/PsXpp5mxONM1c+rmO5D+7Nb1Hrv1R0zSdKxL2PpOP82Iq75t2pmJuXa+O6JmIiIj3QnXV+h/TjUs6rMuaJNiuurtVU496qiiZ/NjuZZtDaO3Np4lWNt/SsfBor+nVRHNdfvqnvlXOmNFspnV22Bi2MHBsYWNRFuxj26bVumPyaaY4iPhCivW23Xb6vbqprjiZ1GuqOfVMRML48Qgzrj0Pyt5bojcW38/FxMm/RTRl2r8T2appjiK4mPTxxEx7CicpKozhiPSvq1t7p/0bx8KYnO1qvIvV0YdHd2eau6a6vRCYui29Nxb10bI1DXNtTpFumqn5NdiZ7N+meeZiKu/u7u/2sd6YdBtt7Yrtahrc063qdPFVM3KOLNuf4tPp98pgpppppimmIppiOIiPCCqY4ERPFqAos+b1HbtV0fWpmHnTq9irF1fOxaqezNnJu25j1TTXMfqei88qi9d+le47PUvJydv6Pk52FrF3z1mbNHMW7lX06avq9/fzPolpbnJSuNywPQKmmno5tiKY4icOJ+2apZ0x/pzod3bexNF0K/XTXewsSi1dqp8Jr4+dx9vLIFJ1WjRxdYxpzdJzMOJ4nIsV2on86mY/W888Gb2m67j826qb2Ll080zHfFVNcd3xh6LSj/UOkGxs7edO6r2m1fLYuxfrt018WblyO/tTR6+e9amrJFVObP6Z5pifXCPvKOuza6K7kqp8Zs26fjdoj9aQo8GPdStCr3NsLWtCtRTN3LxK6LXa8POR30f1ohWNUzopL0ltxd6o7Xt1fRq1WxE/wA6F+4Uk6L7Q3Hc6waNj3NJyrFemZ1GRmTdtzTFqmieZ5nw7/CPXyu3HevcnerRGUADNcVj8tPTLtGsbe1mKZmzcsXMWqfRFVMxVEfbEz8FnGL9UNm4G+tpZOhZ1XmqquLmPfiOZs3Y8Kv1THqlNM5SiYzhAHkXZPY3dr+JM/jcG3ciPbTXMT/aWnQZ0D6Qbg2JvDN1nV8/DuWasarGtUWJmZuc1Uz2p58OOPvTmmuc5RTGUI+8oq3dudGNxxajmaceKqo/ixXTM/cqF0sr7HUvbVfP/wATsf24Xp3fo9vcG2NS0O7cm3RnY1dntxHPZ7UcRP2KcaPsDdW1uregaVqGmX5qp1OxVbyLVE1WrlFNcTNUVeriJn2LUTulFUb13FAuquofhTqXuTO57rmo3Yj3U1dn/ZX9lT/rt0l3Bo+7szVtD07J1HStRvVX6fMW5rqs11TzVTVEd/jzMSW5iJK9E3+S5hV4fRrS6rlE0zk3b1+PbE1zET8Ih3PWPf8AgbB2teza66LmpXomjBxufnXK58JmPqx4z8EG9MaOvdrQ7GgaHi14Gm2+abV3Ps00+Zpnv4iau/j2cJR2T0csYut0bm3vq17c+uRMVU1X/wATan2Uz48ej0exExGecpjRwvJo2Fm6Lp+VvDcVFc65rPNfFz6Vq1VPa7/VVVPfPs4TL4NeIFZnOc0xGSifXXTLuk9XNxY1ymaYuZU5Fvn003IiqJ++VlfJRyflHRzBtzPM4+Vftz7PnzVH3VPjr50kjf1ONqek37OJrONR5vm5HzL9vximqY8JifCfa7noLsnUdh7Iq0fVcqzfyruVXkVRa5mmiKopjs8z4/R5+1eqqJpViMqkgq3+Wxbu9jbF3j9y7d+nn+NxTP6FkEZ+UTsLO33s21Y0quj8I4F75RZt1zxF2OJiqjn0TPo9ytM5SmqNyHfIyr435rNHP0tM5+Fyn9q1yrfkkaJrGl9SdajUdNysTzGnTauxetzTxXNyjiO/82VpITXqUaACiwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4v26btqq3VHMVRwiDcGJqmzd0Va5pVE12Lk/u9r0V0+n/z9EpicXUsDHz7E2r9EVRLW1dm3OesPPicPF+nKZymN8T4S6zam6tI3HjxXhX4pvxHNzHrni5R9npj2x3O9RXuXp7ct5E5ml112LtM9qmu1PExPr7nDw90740GYtZlu3qlmnu/daeK+Pzo4nn38tfZW7m+3Vl7p9XmjE37O6/Rn76d/ONY+qYCfBHmB1X0qZijU9NzsK56eIiun9U/c77C35tPLiOxrNi3M+i7FVvj+dEKVYa7TrTLW3tDDV6Vx9vuyOKI7Xa4jn18PpwcfWdIyePk+qYN7nw7F+mr9EubTVTVTFVNUTExzExPixmJjV6qaqatJagIWAAAAAAAAAAAAAAAAaRTTFU1RTETPjPHi1AAAAAAABpMRMxMxEzHh3eDU5j1gBzHrg5j1wBMDaqycemZpqv2omPGJrht3NQwLcxFzNxqOfDtXaY/WnKVZqiOLkjhV6vpNFPar1PCpj1zfpj9banX9CiOZ1nToj/9mj9qehV4Im7RHGHZHpdT/lPtv/6g0r+mW/2tqrd22KZmJ17T+71X6ZTFqvwlTrFqNao5w7sY/XvXatFU0zrmJM+yrmPubVzfm0qJ4nWrM/m0VT+iE+xuT/bPJWcXYjWuOcMkimImZiI5nxnjxasVudQ9nUTETrFM8/VsXJ/RS2rnUnZ9Mx2dSuV/m41z9dK0Ye7P9s8lZx2Gj8ynnDLxhVzqftOnjs5OTXz9WxV3fHhtXOqm16Yjs/Lq/wA2z+2U9VveWVJ2jhI/MjmzoYBc6s7bp47ONqdfutUd3xqbVXVrRJn9x0zU649c0UR3/wA6VuqXvKr2phP1ISII3q6sYczzb0LPqp9EzMQ+J6rTM/ue2syqn0T5zx/qnVL3h9YO1ML5vpPoksdft3UvwvpGPnzj1483ae1NqueZo9kuweeYmJyl7qaoqiJjiAISAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATET4uLlafiZMTF2zRVz7HKAY1nbO0vJif3OKefR6HRZnTXAuTM26bcc/xeP0JCFqa6qe7OTOu1bud+mJ+MInyOl9Pf5vu91c/rcOrprmWpmbV2/RM/Vrj9iZBtGKvR/dLzVbNwk/lx9kNTs3clnmbOqajRM+q9V+1p/k/vS3T2aNf1eimPCIv1/wC8mbiPU07MeqE9bu+P0j0V7Mw3l+s+qG/wfv23PajXtRmY8ImqqY/STa6gR3zreZ8Eydin6sNPN0fVj4HWq/dyg7Ns8Jq+afVD3n+o38L3f9FT/utKdQ6kWuYo1Wqrnx7Viif00SmHzVv6lPwPNWv3un4HWqvLHKDs6jz1fNKH/wAK9TP4Up/o1v8Aw2n4X6k/wtR/RqP8NMPmbX73T8Hz8ns/vdPwOsz5Y5Qdn0/qV/NKIPwv1J/haj+jUf4Z+F+pP8LUf0aj/DS/8nsfvVPwPk9j96p+B1mfLHKDs+n9Sv5pRB+F+pP8LUf0aj/DPwv1J/haj+jUf4aX/k9j96p+B8nsfvVPwOsz5Y5Qdn0/qV/NKIPwv1J/haj+jUf4Z+F+pP8AC1H9Go/w0v8Ayex+9U/A+T2P3qn4HWZ8scoOz6f1K/mlEMar1Lnw1Smf/wCa3/hn4V6mfwnT/Rrf+Gl+LNqPC3T8GvmrX73T8DrM+WOUHZ9P6lfzSh6rUepNzur1WYiPq2KI/RRDSMvqLM8fhe7/AKKn/dTF5q1+90/A81a+pT8DrVXljlB2dRxrq+aUPTd6i1R2atYvRE+PFuIn+y+Yp3/M8RrmZ8Ex+at/Up+DXzdv6lPwOtV+EcoOzrXGqr5p9UOzY6gVRxOt5kRPjx4vmNP31M8Rr+p/z6v2pk7FH1Y+B2KPqx8DrVz3coOzbPGZ+ar1Q3VpO+q44r3BqkR/Fu1x+iojQt71eG4dY/09z/fTL2afqwRTTHog63d93KPQ7Mw/GJ+ar1QzO2t4Vz2rmtarXVPjM36/95r/AJJ7qqjirWNTmJ8Y89V+1M3EeqDiPVB1u74/SPQ7Mw3l+s+qGKdla/M8fhDPj/xZa1bD1m5+Nzc2vjw5uT3Jm4j1QcR6jrd7zfY7Lwvk+s+qGf8Ak61GuOKsjJmmfGJueP3NKemORV+Vej31x+xM4dbveY7Lwn6cIcp6YX+6Jmv39v8A4N2nphXHj2p99aXhHWr3mlMbNwkflxyRNT0vjxnv9k1y3Kel9ufGIj+XV+1KojrN7zTzWjZ+Fj8uOUIup6X48+NNMfy6v2t2jphjR3TFHH2/tSYI6xd8081owWGj8unlCOKOmeHHd2bfHubtHTXBju7Nr7aIlIQr7a55p5rxhbEaURyhgVPTjTo/Itf6OG7R070ynwpoj18UQzgR7SueK0WLUaUxyYZRsDTKfCKY91MN6jY2mU+Ece6GWiOlM8Vot0xpDF6dl6ZT4RP2N2nZ+lR39ifiyMVX0Y/G0tKifxTco2vpVM8+Yh3gDaxbFvGtRatU9mmPCG6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/2Q==';
+document.getElementById('logoImg').src = 'data:image/jpeg;base64,' + LOGO_B64;
+
+const DATA = {
+  ENE26: {
+    label: 'ENE', sub: 'Enero 26', fecha: '19/01/2026',
+    nota: '📅 Inicio: 19 Enero · 3 días Full Body · Sumar aeróbico en alguno de los días',
+    dias: [
+      { titulo: 'Día 1', ejercicios: [
+        { nombre: 'Prensa aductor', series: 2, reps: '10', fase: 'inicial', nota: '' },
+        { nombre: 'Prensa aductor', series: 4, reps: '10', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Tracción vertical', series: 4, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Empuje de pecho en banco plano con barra', series: 4, reps: '6', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps con barra de pie', series: 4, reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps martillo alternado', series: null, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Extensión de tríceps en polea con barra', series: 3, reps: '12', fase: 'desarrollo', nota: '' },
+      ]},
+      { titulo: 'Día 2', ejercicios: [
+        { nombre: 'Extensión de rodilla', series: 2, reps: '10', fase: 'inicial', nota: '' },
+        { nombre: 'Extensión de rodilla', series: 4, reps: '12', cargaI: '72,5 kg', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Dominadas', series: 4, reps: '5', fase: 'desarrollo', nota: '' },
+        { nombre: 'Remo en máquina', series: 4, reps: '15', fase: 'desarrollo', nota: '' },
+        { nombre: 'Apertura de pecho en máquina', series: 3, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Press estricto con barra en rack', series: 4, reps: '10', cargaI: '10 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos laterales con mancuernas', cargaI: '12 kg', fase: 'desarrollo', nota: '' },
+      ]},
+      { titulo: 'Día 3', ejercicios: [
+        { nombre: 'Remo con barra en rack', series: 2, reps: '10', fase: 'inicial', nota: '' },
+        { nombre: 'Remo con barra en rack', series: 4, reps: '10', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Vuelos frontales alternados con mancuernas', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps con barra en Scott', series: 4, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos posteriores con mancuernas', reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Extensión de tríceps trasnuca con mancuerna', reps: '10', cargaI: '26 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos laterales en polea con soga', series: 3, reps: '16', fase: 'desarrollo', nota: '' },
+        { nombre: 'Flexión de rodilla', series: 4, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Peso muerto con mancuerna', reps: '10', fase: 'desarrollo', nota: '' },
+      ]}
+    ]
+  },
+  MAR26: {
+    label: 'MAR', sub: 'Marzo 26', fecha: '30/03/2026',
+    nota: '📅 Inicio: 30 Marzo · 3 días Full Body + Aeróbico',
+    dias: [
+      { titulo: 'Día 1', ejercicios: [
+        { nombre: 'Prensa aductor', series: 1, reps: '12', fase: 'inicial', nota: '' },
+        { nombre: 'Prensa aductor', series: 4, reps: '10', cargaI: '100 kg', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Dorsalera con agarre prono', series: 4, reps: '8', cargaI: '55 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Empuje de pecho en banco plano con barra', series: 4, reps: '5-4-4-3', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps supino alternado con mancuernas', series: 4, reps: '16', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps martillo cruzado', reps: '12', cargaI: '12 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Extensión de tríceps en polea con barra', series: 3, reps: '12', fase: 'desarrollo', nota: '' },
+      ]},
+      { titulo: 'Día 2', ejercicios: [
+        { nombre: 'Sentadilla en rack', series: 1, reps: '12', fase: 'inicial', nota: '' },
+        { nombre: 'Sentadilla en rack', series: 4, reps: '6', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Dominadas', series: 4, reps: '5', fase: 'desarrollo', nota: '' },
+        { nombre: 'Remo a un brazo con mancuerna', series: 4, reps: '16', cargaI: '22 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos laterales con mancuernas', reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Extensión de tríceps trasnuca con mancuerna', reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Apertura de pecho en banco inclinado con mancuernas', series: 4, reps: '8', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelo lateral unilateral (inclinación)', reps: '12', cargaI: '10 kg', fase: 'desarrollo', nota: '' },
+        { nombre: "ESCALERA 10' Nivel 8 · Trote en cinta 20'", fase: 'aerobico', nota: '' },
+      ]},
+      { titulo: 'Día 3', ejercicios: [
+        { nombre: 'Aductor en máquina', series: 1, reps: '15', fase: 'inicial', nota: '' },
+        { nombre: 'Aductor en máquina', series: 4, reps: '15', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Flexión de rodilla', series: 4, reps: '10', cargaI: '42,5 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Empuje de hombros con mancuernas en banco a 90°', series: 4, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps alternado en banco a 90°', reps: '16', fase: 'desarrollo', nota: '' },
+        { nombre: 'Facepull en polea con soga', series: 4, reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos posteriores en máquina', series: 3, reps: '15', fase: 'desarrollo', nota: '' },
+      ]}
+    ]
+  },
+  MAY26: {
+    label: 'MAY', sub: 'Mayo 26', fecha: '04/05/2026',
+    nota: '📅 Inicio: 4 Mayo · 3 días Full Body + Aeróbico',
+    dias: [
+      { titulo: 'Día 1', ejercicios: [
+        { nombre: 'Extensión de rodilla', series: 1, reps: '15', fase: 'inicial', nota: '' },
+        { nombre: 'Extensión de rodilla', series: 4, reps: '10', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Dorsalera con agarre neutro (agarre mediano)', series: 4, reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Empuje de pecho en banco plano con barra', series: 4, reps: '4', cargaI: '27,5 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps supino alternado con mancuernas', series: 4, reps: '12', cargaI: '14 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps martillo cruzado', reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Extensión de tríceps en polea con barra', series: 3, reps: '12', cargaI: '10 L', fase: 'desarrollo', nota: '' },
+        { nombre: "Trote en cinta 20'", fase: 'aerobico', nota: '' },
+      ]},
+      { titulo: 'Día 2', ejercicios: [
+        { nombre: 'Sentadilla en rack', series: 1, reps: '12', fase: 'inicial', nota: '' },
+        { nombre: 'Sentadilla en rack', series: 4, reps: '6', cargaI: '30 kg', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Thruster a un brazo con mancuerna', series: 4, reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos laterales con mancuernas', reps: '8', cargaI: '12 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Empuje de pecho en banco inclinado con mancuernas alternado', series: 4, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Extensión de tríceps trasnuca con mancuerna', reps: '10', cargaI: '28 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Vuelos posteriores en máquina', series: 4, reps: '10', cargaI: '42,5 kg', fase: 'desarrollo', nota: '' },
+        { nombre: "ESCALERA 10' Nivel 8 · Trote en cinta 20'", fase: 'aerobico', nota: '' },
+      ]},
+      { titulo: 'Día 3', ejercicios: [
+        { nombre: 'Sentadilla búlgara con mancuernas', series: 1, reps: '16', fase: 'inicial', nota: '' },
+        { nombre: 'Sentadilla búlgara con mancuernas', series: 4, reps: '12', fase: 'desarrollo', nota: '⚡ 3ra semana: aumentar la carga' },
+        { nombre: 'Flexión de rodilla', series: 4, reps: '10', cargaI: '45 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Empuje de hombros con mancuernas en banco a 90°', series: 4, reps: '10', cargaI: '18 kg', fase: 'desarrollo', nota: '' },
+        { nombre: 'Curl de bíceps alternado en banco inclinado', series: 4, reps: '12', fase: 'desarrollo', nota: '' },
+        { nombre: 'Remo en máquina con agarre supino', series: 3, reps: '10', fase: 'desarrollo', nota: '' },
+        { nombre: 'Fondos en paralelas', reps: '12', fase: 'desarrollo', nota: '' },
+      ]}
+    ]
+  }
+};
+
+const DESCRIPCIONES = {
+  'Prensa aductor': 'Trabaja los músculos aductores internos del muslo con movimiento controlado.',
+  'Tracción vertical': 'Activa el dorsal ancho y bíceps traccionando la barra hacia el pecho.',
+  'Empuje de pecho en banco plano con barra': 'Trabaja pectoral mayor, deltoides anterior y tríceps.',
+  'Curl de bíceps con barra de pie': 'Aísla los bíceps con agarre supino y movimiento completo.',
+  'Curl de bíceps martillo alternado': 'Trabaja bíceps y braquiorradial con agarre neutro alternado.',
+  'Extensión de tríceps en polea con barra': 'Aísla los tres cabezales del tríceps con polea en cable.',
+  'Extensión de rodilla': 'Trabaja el cuádriceps en máquina de extensión con rango completo.',
+  'Dominadas': 'Ejercicio compuesto que activa dorsal, bíceps y core con peso corporal.',
+  'Remo en máquina': 'Fortalece el dorsal, romboides y bíceps con apoyo en máquina.',
+  'Apertura de pecho en máquina': 'Trabaja pectoral con movimiento de apertura y cierre en máquina.',
+  'Press estricto con barra en rack': 'Trabaja deltoides, tríceps y trapecio superior con empuje vertical.',
+  'Vuelos laterales con mancuernas': 'Aísla el deltoides medio elevando los brazos a los costados.',
+  'Remo con barra en rack': 'Trabaja dorsal, romboides y bíceps con tracción horizontal.',
+  'Vuelos frontales alternados con mancuernas': 'Activa el deltoides anterior elevando la mancuerna al frente.',
+  'Curl de bíceps con barra en Scott': 'Aísla el bíceps en banco Scott eliminando el impulso del cuerpo.',
+  'Vuelos posteriores con mancuernas': 'Trabaja el deltoides posterior y romboides inclinado hacia adelante.',
+  'Extensión de tríceps trasnuca con mancuerna': 'Trabaja cabeza larga del tríceps con mancuerna detrás de la nuca.',
+  'Vuelos laterales en polea con soga': 'Activa deltoides medio con resistencia constante del cable.',
+  'Flexión de rodilla': 'Trabaja isquiotibiales en máquina flexora con rango completo.',
+  'Peso muerto con mancuerna': 'Trabaja isquiotibiales, glúteos y espalda baja con bisagra de cadera.',
+  'Dorsalera con agarre prono': 'Trabaja dorsal ancho con agarre prono en polea alta.',
+  'Empuje de pecho en banco plano con barra': 'Pectoral mayor, deltoides anterior y tríceps en banco horizontal.',
+  'Curl de bíceps supino alternado con mancuernas': 'Trabaja bíceps de forma alternada con agarre supino.',
+  'Curl de bíceps martillo cruzado': 'Activa bíceps y braquiorradial con mancuerna cruzando el cuerpo.',
+  'Sentadilla en rack': 'Trabaja cuádriceps, glúteos e isquiotibiales con barra en rack.',
+  'Remo a un brazo con mancuerna': 'Trabaja dorsal, romboides y bíceps de forma unilateral.',
+  'Apertura de pecho en banco inclinado con mancuernas': 'Trabaja porción superior del pectoral con aperturas inclinadas.',
+  'Vuelo lateral unilateral (inclinación)': 'Aísla el deltoides medio con mancuerna en posición inclinada.',
+  'Aductor en máquina': 'Trabaja la cara interna del muslo con máquina de aducción.',
+  'Empuje de hombros con mancuernas en banco a 90°': 'Trabaja deltoides y tríceps presionando verticalmente en banco recto.',
+  'Curl de bíceps alternado en banco a 90°': 'Aísla bíceps alternando brazos en posición de banco vertical.',
+  'Facepull en polea con soga': 'Trabaja deltoides posterior y manguito rotador tirando hacia la cara.',
+  'Vuelos posteriores en máquina': 'Activa deltoides posterior y romboides en máquina pec deck.',
+  'Dorsalera con agarre neutro (agarre mediano)': 'Trabaja dorsal con agarre neutro para mayor activación.',
+  'Thruster a un brazo con mancuerna': 'Ejercicio combinado de sentadilla + press que activa todo el cuerpo.',
+  'Empuje de pecho en banco inclinado con mancuernas alternado': 'Trabaja pectoral superior alternando brazos en inclinación.',
+  'Sentadilla búlgara con mancuernas': 'Trabaja cuádriceps y glúteo con pie trasero elevado, unilateral.',
+  'Curl de bíceps alternado en banco inclinado': 'Activa bíceps con mayor estiramiento en posición inclinada.',
+  'Remo en máquina con agarre supino': 'Trabaja dorsal y bíceps con agarre palmas arriba en máquina.',
+  'Fondos en paralelas': 'Trabaja tríceps, pectoral inferior y deltoides con peso corporal.',
+};
+
+let currentMes = 'ENE26';
+let currentDia = 0;
+
+function storageKey(mes, dia, idx, tipo) {
+  return `befit_pablo_${mes}_d${dia}_e${idx}_${tipo}`;
+}
+
+function saveData(key, val) {
+  try { localStorage.setItem(key, val); } catch(e) {}
+}
+
+function loadData(key) {
+  try { return localStorage.getItem(key) || ''; } catch(e) { return ''; }
+}
+
+function renderMeses() {
+  const wrap = document.getElementById('mesSelectorWrap');
+  wrap.innerHTML = '';
+  Object.entries(DATA).forEach(([key, mes]) => {
+    const btn = document.createElement('button');
+    btn.className = 'mes-btn' + (key === currentMes ? ' active' : '');
+    btn.innerHTML = `${mes.label}<span class="mes-sub">${mes.sub}</span>`;
+    btn.onclick = () => { currentMes = key; currentDia = 0; render(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderDias() {
+  const tabs = document.getElementById('diasTabs');
+  tabs.innerHTML = '';
+  DATA[currentMes].dias.forEach((dia, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dia-tab' + (i === currentDia ? ' active' : '');
+    btn.textContent = dia.titulo;
+    btn.onclick = () => { currentDia = i; renderDia(); renderDias(); updateProgreso(); };
+    tabs.appendChild(btn);
+  });
+}
+
+function updateProgreso() {
+  const ejercicios = DATA[currentMes].dias[currentDia].ejercicios.filter(e => e.fase !== 'aerobico');
+  const total = ejercicios.length;
+  let hechos = 0;
+  ejercicios.forEach((ex, i) => {
+    const realIdx = DATA[currentMes].dias[currentDia].ejercicios.indexOf(ex);
+    const done = loadData(storageKey(currentMes, currentDia, realIdx, 'done'));
+    if (done === '1') hechos++;
+  });
+  const pct = total > 0 ? Math.round((hechos / total) * 100) : 0;
+  document.getElementById('progresoFill').style.width = pct + '%';
+  document.getElementById('progresoCount').textContent = `${hechos}/${total} hechos`;
+}
+
+function renderDia() {
+  const dia = DATA[currentMes].dias[currentDia];
+  const content = document.getElementById('diaContent');
+  let html = '';
+  let lastFase = null;
+  let exCounter = 0;
+
+  dia.ejercicios.forEach((ex, i) => {
+    if (ex.fase === 'aerobico') {
+      let aerDesc = ex.nombre.includes('ESCALERA') 
+        ? `Escaladora 10 minutos nivel 8, seguido de trote en cinta a velocidad sostenida por 20 minutos.`
+        : `Trote en cinta a velocidad sostenida durante 20 minutos.`;
+      html += `<div class="card-aerobico">
+        <div class="aero-icon">❤️</div>
+        <div>
+          <div class="aero-title">Cardio del día</div>
+          <div class="aero-desc">${aerDesc}</div>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (ex.fase !== lastFase) {
+      html += `<div class="fase-label">${ex.fase === 'inicial' ? '▸ Fase inicial' : '▸ Fase desarrollo'}</div>`;
+      lastFase = ex.fase;
+      if (ex.fase !== 'inicial') exCounter = 0;
+    }
+    if (ex.fase !== 'inicial') exCounter++;
+
+    const keyPeso = storageKey(currentMes, currentDia, i, 'peso');
+    const keyDone = storageKey(currentMes, currentDia, i, 'done');
+    const savedPeso = loadData(keyPeso);
+    const savedDone = loadData(keyDone) === '1';
+    const desc = DESCRIPCIONES[ex.nombre] || 'Ejercicio de fuerza y resistencia muscular.';
+
+    const chips = [];
+    if (ex.series) chips.push(`<div class="chip">${ex.series} series<span>SERIES</span></div>`);
+    if (ex.reps) chips.push(`<div class="chip">${ex.reps}<span>REPETICIONES</span></div>`);
+    if (ex.cargaI) chips.push(`<div class="chip">${ex.cargaI}<span>CARGA REF.</span></div>`);
+
+    const placeholder = ex.fase === 'inicial' ? 'Poca carga (kg)' : 'Peso (kg)';
+
+    html += `<div class="card-ejercicio${savedDone ? ' completado' : ''}" id="card_${i}">
+      <div class="card-ejercicio-inner">
+        <div class="ex-header">
+          <div class="ex-nombre">${ex.nombre}</div>
+          ${ex.fase !== 'inicial' ? `<div class="ex-numero">${exCounter}</div>` : ''}
+        </div>
+        ${chips.length ? `<div class="ex-chips">${chips.join('')}</div>` : ''}
+        <button class="ex-desc-btn" onclick="toggleDesc(${i})">▶ Ver descripción</button>
+        <div class="ex-desc-text" id="desc_${i}">${desc}</div>
+        ${ex.nota ? `<div class="ex-nota">${ex.nota}</div>` : ''}
+      </div>
+      <div class="ex-actions">
+        <button class="btn-video" onclick="verVideo('${ex.nombre.replace(/'/g,"\\'")}')">▶ Ver video</button>
+        <input class="input-peso" type="text" inputmode="decimal" 
+          placeholder="${placeholder}" 
+          value="${savedPeso}"
+          id="peso_${i}"
+          onchange="guardarPeso(${i})"
+          oninput="guardarPeso(${i})">
+        <button class="btn-check${savedDone ? ' done' : ''}" id="check_${i}" onclick="toggleCheck(${i})"></button>
+      </div>
+    </div>`;
+  });
+
+  content.innerHTML = html;
+}
+
+function guardarPeso(i) {
+  const val = document.getElementById('peso_' + i)?.value || '';
+  saveData(storageKey(currentMes, currentDia, i, 'peso'), val);
+}
+
+function toggleCheck(i) {
+  const key = storageKey(currentMes, currentDia, i, 'done');
+  const current = loadData(key) === '1';
+  saveData(key, current ? '0' : '1');
+  const btn = document.getElementById('check_' + i);
+  const card = document.getElementById('card_' + i);
+  if (!current) {
+    btn.classList.add('done');
+    card.classList.add('completado');
+  } else {
+    btn.classList.remove('done');
+    card.classList.remove('completado');
+  }
+  updateProgreso();
+}
+
+function toggleDesc(i) {
+  const el = document.getElementById('desc_' + i);
+  const btn = el.previousElementSibling;
+  el.classList.toggle('visible');
+  btn.textContent = el.classList.contains('visible') ? '▼ Ocultar descripción' : '▶ Ver descripción';
+}
+
+function verVideo(nombre) {
+  const query = encodeURIComponent(nombre + ' ejercicio gimnasio cómo hacer');
+  window.open('https://www.youtube.com/results?search_query=' + query, '_blank');
+}
+
+function toggleTips() {
+  const body = document.getElementById('tipsBody');
+  const arrow = document.getElementById('tipsArrow');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '‹' : '›';
+}
+
+function render() {
+  renderMeses();
+  renderDias();
+  document.getElementById('mesInfo').textContent = DATA[currentMes].nota;
+  renderDia();
+  updateProgreso();
+}
+
+render();
+</script>
+</body>
+</html>
